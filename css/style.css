@@ -1,0 +1,389 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #ffffff;
+    --surface-alt: #151c23;
+
+    --dark: #2f3439;
+    --light: #a4afb9;
+    --accent: #55b6d5;
+
+    --border: #303b46;
+
+    --container-width: 1100px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--primary);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+}
+
+.section {
+    padding-block: 40px;
+}
+
+.container {
+    width: min(1100px, calc(100% - 48px));
+    margin-inline: auto;
+}
+
+/* ------------------------------
+   Navigation
+------------------------------ */
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(16, 20, 25, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: var(--light);
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+/*-------------------------------
+    Hero
+---------------------------------*/
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.hero .container {
+    padding-block: 40px;
+    gap: 24px;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+}
+
+.hero p {
+    max-width: 700px;
+    line-height: 1.8;
+    font-size: 1.1rem;
+}
+
+.background {
+    background-image: linear-gradient(90deg, rgb(33, 33, 33) 0%, transparent 59%), repeating-linear-gradient(45deg, rgba(168, 168, 168, 0.1) 0px, rgba(168, 168, 168, 0.1) 1px, transparent 1px, transparent 13px), repeating-linear-gradient(135deg, rgba(168, 168, 168, 0.1) 0px, rgba(168, 168, 168, 0.1) 1px, transparent 1px, transparent 13px), linear-gradient(90deg, rgb(33, 33, 33), rgb(33, 33, 33));
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.resume-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 30px;
+    background-color: white;
+    color: #222;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.resume-button:hover {
+    background-color: #ddd;
+}
+
+.while {
+    color: rgb(255, 250, 246);
+}
+
+.light-gray {
+    color: rgb(212, 208, 205);
+}
+
+
+/* ------------------------------
+   About
+------------------------------ */
+
+.about-content {
+    max-width: 850px;
+}
+
+.about-content p {
+    color: var(--dark);
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+}
+
+/* -----------------------------
+    Skills
+------------------------------ */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.skill-card {
+    padding: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.skill-card p {
+    color: var(--dark);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* ------------------------------
+   Experience timeline
+------------------------------ */
+
+.timeline {
+    position: relative;
+    max-width: 900px;
+    border-left: 2px solid var(--border);
+    margin-left: 8px;
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 35px;
+    padding-bottom: 55px;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    left: -7px;
+    top: 6px;
+}
+
+.timeline-date {
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.timeline-content h3 {
+    font-size: 1.25rem;
+    margin-bottom: 3px;
+}
+
+.timeline-content h4 {
+    color: var(--dark);
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.timeline-content ul {
+    padding-left: 20px;
+    color: var(--dark);
+}
+
+.timeline-content li {
+    margin-bottom: 10px;
+}
+
+/* ------------------------------
+   Education
+------------------------------ */
+
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 1rem;
+}
+
+.education-card {
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.education-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+}
+
+.education-card p {
+    color: var(--dark);
+}
+
+.education-card span {
+    display: inline-block;
+    color: var(--dark);
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+/* ------------------------------
+   Footer / Contact
+------------------------------ */
+
+footer {
+    background: #0b0f13;
+    border-top: 1px solid var(--border);
+    color: var(--light);
+}
+
+footer .container {
+    padding-block: 75px 30px;
+}
+
+footer h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+footer .container>p:not(.copyright) {
+    max-width: 550px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.footer-links a {
+    color: var(--accent);
+}
+
+.copyright {
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+    padding-top: 20px;
+    font-size: 0.85rem;
+}
+
+/* ------------------------------
+   Responsive design
+------------------------------ */
+
+@media (max-width: 650px) {
+
+    .container {
+        width: calc(100% - 36px);
+    }
+
+    .navbar {
+        justify-content: center;
+    }
+
+    .logo {
+        display: none;
+    }
+
+    .nav-links {
+        gap: 18px;
+        overflow-x: auto;
+        width: 100%;
+        justify-content: flex-start;
+        padding-block: 10px;
+    }
+
+    .nav-links a {
+        white-space: nowrap;
+        font-size: 0.8rem;
+    }
+
+    .hero-content {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        padding-top: 130px;
+        padding-bottom: 100px;
+    }
+
+    .hero-image {
+        width: 160px;
+        height: 190px;
+    }
+
+    .hero h1 {
+        font-size: 2.6rem;
+    }
+
+    .hero h2 {
+        font-size: 1rem;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+    }
+
+    .section {
+        padding-block: 70px;
+    }
+
+    .section-title {
+        font-size: 1.9rem;
+    }
+
+    .skills-grid,
+    .education-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline-item {
+        padding-left: 25px;
+    }
+
+    footer h2 {
+        font-size: 2rem;
+    }
+}
+
